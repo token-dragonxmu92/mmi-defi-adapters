@@ -4591,6 +4591,22 @@
       }
     ]
   },
+  "0x02C26E2013D7476E69aD3B453F025A43116B448D": {
+    "protocolToken": {
+      "name": "Curve.fi Factory Crypto Pool: PRISMA/mkUSD",
+      "decimals": 18,
+      "symbol": "mkPRISMA-f",
+      "address": "0x02C26E2013D7476E69aD3B453F025A43116B448D"
+    },
+    "underlyingTokens": [
+      {
+        "name": "Curve.fi Factory Crypto Pool: PRISMA/mkUSD",
+        "decimals": 18,
+        "symbol": "mkPRISMA-f",
+        "address": "0x067079c14B85169e6a29703769dadDef90816f4C"
+      }
+    ]
+  },
   "0x95f00391cB5EebCd190EB58728B4CE23DbFa6ac1": {
     "protocolToken": {
       "name": "Curve.fi Factory Plain Pool: crvUSD/USDC",
