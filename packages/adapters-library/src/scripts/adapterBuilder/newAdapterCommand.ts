@@ -3,17 +3,15 @@ import path from 'node:path'
 import chalk from 'chalk'
 import { Command } from 'commander'
 import { prompt } from 'inquirer'
-import { Chain } from '../core/constants/chains'
-import { lowerFirst, pascalCase } from '../core/utils/caseConversion'
-import { logger } from '../core/utils/logger'
-import { writeAndLintFile } from '../core/utils/writeAndLintFile'
-import type { DefiProvider } from '../defiProvider'
+import { Chain } from '../../core/constants/chains'
+import { lowerFirst, pascalCase } from '../../core/utils/caseConversion'
+import { logger } from '../../core/utils/logger'
+import { writeAndLintFile } from '../../core/utils/writeAndLintFile'
+import type { DefiProvider } from '../../defiProvider'
+import { addProtocol } from './addProtocol'
+import { buildIntegrationTests } from './buildIntegrationTests'
+import { exportAdapter } from './exportAdapter'
 import { newAdapterCliLogo } from './newAdapterCliLogo'
-import {
-  addProtocol,
-  buildIntegrationTests,
-  exportAdapter,
-} from './newAdapterCommand'
 import {
   BlankAdapterOutcomeOptions,
   QuestionAnswers,
@@ -34,12 +32,12 @@ type QuestionnaireType = Awaited<ReturnType<typeof getQuestionnaire>>
 type KeyofQuestionnaire = keyof QuestionnaireType
 type ValueOfQuestionnaire = QuestionnaireType[KeyofQuestionnaire]
 
-export async function newAdapter2Command(
+export async function newAdapterCommand(
   program: Command,
   defiProvider: DefiProvider,
 ) {
   program
-    .command('new-adapter2')
+    .command('new-adapter')
     .description('Start the interactive CLI questionnaire')
     .option('-y, --yes', 'Skip prompts and use default values')
     .option('-t, --template <template>', 'Template to use')
@@ -97,10 +95,7 @@ export async function createCode(
   let code: string
   switch (true) {
     case answers.forkCheck === TemplateNames.SmartBuilder: {
-      const blankTemplate = Templates[answers.forkCheck]!({
-        ...answers,
-        adapterClassName: outcomes.adapterClassName,
-      })
+      const blankTemplate = Templates[answers.forkCheck]!()
 
       code = generateAdapter(answers, outcomes, blankTemplate!)
 

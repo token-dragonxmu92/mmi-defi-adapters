@@ -1,7 +1,4 @@
-import { Chain } from '../../core/constants/chains'
-import { QuestionAnswers } from '../questionnaire'
-
-export function lpStakingAdapterTemplate({
+export function compoundV2SupplyMarketForkAdapterTemplate({
   protocolKey,
   adapterClassName,
   productId,
@@ -9,50 +6,39 @@ export function lpStakingAdapterTemplate({
   protocolKey: string
   adapterClassName: string
   productId: string
-  chainKeys: (keyof typeof Chain)[]
 }) {
   return `
-  import {
-    LpStakingAdapter,
-    LpStakingProtocolMetadata,
-  } from '../../../../core/adapters/LpStakingProtocolAdapter'
-  import {
-    IMetadataBuilder,
-    CacheToFile,
-  } from '../../../../core/decorators/cacheToFile'
+  import { CompoundV2SupplyMarketForkAdapter } from '../../../../core/adapters/CompoundV2SupplyMarketForkAdapter'
+  import { Chain } from '../../../../core/constants/chains'
+  import { CacheToFile } from '../../../../core/decorators/cacheToFile'
   import { NotImplementedError } from '../../../../core/errors/errors'
   import {
     ProtocolDetails,
     PositionType,
-    GetPositionsInputWithTokenAddresses,
-    GetEventsInput,
-    GetPositionsInput,
-    MovementsByBlock,
-    ProtocolPosition,
   } from '../../../../types/adapter'
   import { Protocol } from '../../../protocols'
   
-  export class ${adapterClassName}
-    extends LpStakingAdapter
-    implements IMetadataBuilder
-  {
-    productId ='${productId}'
+  export class ${adapterClassName} extends CompoundV2SupplyMarketForkAdapter {
+    productId = '${productId}'
+  
+    contractAddresses: Partial<Record<Chain, { comptrollerAddress: string }>> = {}
   
     getProtocolDetails(): ProtocolDetails {
       return {
         protocolId: this.protocolId,
         name: '${protocolKey}',
-        description: '${protocolKey} pool adapter',
-        siteUrl: 'https:',
-        iconUrl: 'https://',
+        description: '${protocolKey} supply market adapter',
+        siteUrl: '',
+        iconUrl: '',
         positionType: PositionType.Supply,
         chainId: this.chainId,
         productId: this.productId,
       }
     }
+  
     @CacheToFile({ fileKey: 'protocol-token' })
     async buildMetadata() {
-      return {} as LpStakingProtocolMetadata
+      return await super.buildMetadata()
     }
 
     /**
@@ -96,26 +82,6 @@ export function lpStakingAdapterTemplate({
   //     }
   //   }
   // }
-  
-    async getRewardPositions(_input: GetPositionsInputWithTokenAddresses): Promise<ProtocolPosition[]> {
-      throw new NotImplementedError()
-    }
-
-    async getExtraRewardPositions(
-      _input: GetPositionsInputWithTokenAddresses,
-    ): Promise<ProtocolPosition[]> {
-      throw new NotImplementedError()
-    }
-  
-    async getRewardWithdrawals(_input: GetEventsInput): Promise<MovementsByBlock[]> {
-      throw new NotImplementedError()
-    }
-  
-    async getExtraRewardWithdrawals(
-      _input: GetEventsInput,
-    ): Promise<MovementsByBlock[]> {
-      throw new NotImplementedError()
-    }
   }
 
   // export const WriteActionInputs = {
